@@ -3,23 +3,32 @@ resource "aws_neptune_cluster_instance" "neptune_cluster_instances" {
 
   cluster_identifier           = each.value.cluster_identifier
   instance_class               = each.value.instance_class
-  skip_final_snapshot          = each.value.skip_final_snapshot
-  region                       = each.value.region
-  publicly_accessible          = each.value.publicly_accessible
-  promotion_tier               = each.value.promotion_tier
-  preferred_maintenance_window = each.value.preferred_maintenance_window
-  preferred_backup_window      = each.value.preferred_backup_window
-  port                         = each.value.port
-  neptune_subnet_group_name    = each.value.neptune_subnet_group_name
-  neptune_parameter_group_name = each.value.neptune_parameter_group_name
-  identifier_prefix            = each.value.identifier_prefix
-  identifier                   = each.value.identifier
-  engine_version               = each.value.engine_version
-  engine                       = each.value.engine
-  availability_zone            = each.value.availability_zone
-  auto_minor_version_upgrade   = each.value.auto_minor_version_upgrade
   apply_immediately            = each.value.apply_immediately
+  auto_minor_version_upgrade   = each.value.auto_minor_version_upgrade
+  availability_zone            = each.value.availability_zone
+  engine                       = each.value.engine
+  engine_version               = each.value.engine_version
+  identifier                   = each.value.identifier
+  identifier_prefix            = each.value.identifier_prefix
+  neptune_parameter_group_name = each.value.neptune_parameter_group_name
+  neptune_subnet_group_name    = each.value.neptune_subnet_group_name
+  port                         = each.value.port
+  preferred_backup_window      = each.value.preferred_backup_window
+  preferred_maintenance_window = each.value.preferred_maintenance_window
+  promotion_tier               = each.value.promotion_tier
+  publicly_accessible          = each.value.publicly_accessible
+  region                       = each.value.region
+  skip_final_snapshot          = each.value.skip_final_snapshot
   tags                         = each.value.tags
   tags_all                     = each.value.tags_all
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

@@ -23,29 +23,38 @@ Optional:
     - skip_final_snapshot
     - tags
     - tags_all
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     cluster_identifier           = string
     instance_class               = string
-    skip_final_snapshot          = optional(bool)
-    region                       = optional(string)
-    publicly_accessible          = optional(bool)
-    promotion_tier               = optional(number)
-    preferred_maintenance_window = optional(string)
-    preferred_backup_window      = optional(string)
-    port                         = optional(number)
-    neptune_subnet_group_name    = optional(string)
-    neptune_parameter_group_name = optional(string)
-    identifier_prefix            = optional(string)
-    identifier                   = optional(string)
-    engine_version               = optional(string)
-    engine                       = optional(string)
-    availability_zone            = optional(string)
-    auto_minor_version_upgrade   = optional(bool)
     apply_immediately            = optional(bool)
+    auto_minor_version_upgrade   = optional(bool)
+    availability_zone            = optional(string)
+    engine                       = optional(string)
+    engine_version               = optional(string)
+    identifier                   = optional(string)
+    identifier_prefix            = optional(string)
+    neptune_parameter_group_name = optional(string)
+    neptune_subnet_group_name    = optional(string)
+    port                         = optional(number)
+    preferred_backup_window      = optional(string)
+    preferred_maintenance_window = optional(string)
+    promotion_tier               = optional(number)
+    publicly_accessible          = optional(bool)
+    region                       = optional(string)
+    skip_final_snapshot          = optional(bool)
     tags                         = optional(map(string))
     tags_all                     = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   # Note: 10 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
